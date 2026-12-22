@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f9fc" />
+  <meta name="description" content="We design and build thoughtful digital products, custom software and reliable technology solutions." />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sympolab Digital — Software & Digital Solutions" />
+  <meta property="og:description" content="Thoughtful software, custom platforms and digital solutions built around your business." />
+  <meta name="twitter:card" content="summary" />
+  <title>Sympolab Digital — Software & Digital Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?external=react",
+        "lucide-react": "https://esm.sh/lucide-react@0.468.0?external=react"
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.10/babel.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.10/babel.min.js'"></script>
+</head>
+<body>
+  <div id="root"><div style="padding:40px;color:#e9edf7;font-family:Arial">Loading Sympolab…</div></div>
+  <script>
+    const showStartupError = (message) => {
+      const root = document.getElementById('root');
+      if (root && root.textContent.includes('Loading Sympolab')) {
+        const panel = document.createElement('div');
+        panel.style.cssText = 'max-width:680px;margin:40px auto;padding:24px;color:#17243b;font:16px/1.6 Arial;background:#fff;border:1px solid #e3eaf3;border-radius:12px';
+        const title = document.createElement('h1');
+        title.style.fontSize = '22px';
+        title.textContent = 'The site could not finish loading';
+        const detail = document.createElement('p');
+        detail.textContent = message;
+        const help = document.createElement('p');
+        help.textContent = 'Check your internet connection and reload. This static version needs React and Babel from a CDN.';
+        panel.append(title, detail, help);
+        root.replaceChildren(panel);
+      }
+    };
+    window.addEventListener('error', (event) => {
+      if (event.target instanceof HTMLScriptElement || event.message) {
+        showStartupError(event.message || `Could not load ${event.target.src}`);
+      }
+    }, true);
+    window.addEventListener('unhandledrejection', (event) => {
+      showStartupError(event.reason?.message || 'A required website module failed to load.');
+    });
+  </script>
+  <script type="text/babel" data-type="module" src="./app.js"></script>
+</body>
+</html>
