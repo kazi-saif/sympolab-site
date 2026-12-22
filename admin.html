@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Sympolab CMS</title>
+  <link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><div><p class="eyebrow">SYMPOLAB / SITE ADMIN</p><h1>Content manager</h1><p class="muted">Edit your site content, save a draft in this browser, then export the publish file.</p></div><a href="./index.html">View website ↗</a></header>
+    <div class="notice"><strong>Publishing:</strong> this static site has no CMS server. “Save draft” stores changes in this browser only. Use “Download content.json” and replace the site’s <code>content.json</code> before publishing to GitHub Pages.</div>
+    <div class="toolbar"><label class="file-button">Import content.json<input id="importFile" type="file" accept="application/json,.json"></label><button id="reset" class="quiet">Discard draft</button><span id="status" role="status">Loading content…</span><button id="save" class="quiet">Save draft</button><button id="download" class="primary">Download content.json</button></div>
+    <form id="editor">
+      <section class="card"><h2>Company and contact</h2><div class="grid"><label>Company name<input name="company.name" required></label><label>Descriptor<input name="company.descriptor"></label><label>Email<input name="company.email" type="email" required></label><label>Location line<input name="company.location"></label><label>GitHub URL<input name="company.github" type="url"></label><label>LinkedIn URL<input name="company.linkedin" type="url"></label></div></section>
+      <section class="card"><h2>Hero</h2><div class="grid"><label>Eyebrow<input name="hero.eyebrow"></label><label>Headline<input name="hero.title"></label><label>Highlighted headline<input name="hero.highlight"></label><label class="wide">Description<textarea name="hero.description" rows="3"></textarea></label></div></section>
+      <section class="card"><h2>Introduction</h2><div class="grid"><label>Headline<input name="intro.title"></label><label>Highlighted phrase<input name="intro.highlight"></label><label class="wide">Description<textarea name="intro.description" rows="3"></textarea></label></div></section>
+      <section class="card"><div class="section-title"><div><h2>Services</h2><p class="muted">Edit, add, or remove service cards. Separate tags with commas.</p></div><button type="button" id="addService" class="quiet">Add service +</button></div><div id="services"></div></section>
+      <section class="card"><div class="section-title"><div><h2>Projects</h2><p class="muted">Only add work you are allowed to publish. Separate features and tools with commas.</p></div><button type="button" id="addProject" class="quiet">Add project +</button></div><div id="projects"></div></section>
+      <section class="card"><div class="section-title"><div><h2>Process</h2><p class="muted">Edit the steps that describe how your team works.</p></div><button type="button" id="addProcess" class="quiet">Add step +</button></div><div id="process"></div></section>
+      <section class="card"><h2>About</h2><div class="grid"><label>Headline<input name="about.headline"></label><label>Highlighted phrase<input name="about.highlight"></label></div><div class="section-title sub-title"><p class="muted">Edit the about cards.</p><button type="button" id="addAbout" class="quiet">Add about card +</button></div><div id="aboutItems"></div></section>
+      <section class="card"><h2>Projects and contact</h2><div class="grid"><label class="wide">Portfolio empty-state message<textarea name="portfolioMessage" rows="2"></textarea></label><label class="wide">Contact introduction<textarea name="contactIntro" rows="3"></textarea></label></div></section>
+    </form>
+    <footer>Drafts are stored only in this browser. Publish by replacing the repository’s <code>content.json</code> file with the downloaded version.</footer>
+  </main>
+  <script src="./admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "company": {
+    "name": "Sympolab",
+    "descriptor": "DIGITAL",
+    "email": "sympolab@gmail.com",
+    "github": "https://github.com/Sympolab",
+    "linkedin": "https://www.linkedin.com/company/sympolab/home/",
+    "location": "Bangladesh · Working worldwide"
+  },
+  "hero": {
+    "eyebrow": "SOFTWARE DEVELOPMENT & DIGITAL SOLUTIONS",
+    "title": "We turn complex ideas into",
+    "highlight": "clear digital experiences.",
+    "description": "We design and engineer thoughtful software that helps businesses work smarter, serve people better and move forward with confidence."
+  },
+  "intro": {
+    "title": "Technology should move your business forward —",
+    "highlight": "not get in its way.",
+    "description": "From the first conversation to launch and beyond, we bring strategy, design and engineering together to create software with a purpose."
+  },
+  "services": [
+    { "title": "Web Application Development", "description": "Purpose-built web platforms that make complex workflows feel simple, fast and intuitive.", "tags": "Business platforms, Custom portals, E-commerce" },
+    { "title": "Software & ERP Solutions", "description": "Connected systems that bring your operations, people and information into one clear workflow.", "tags": "ERP systems, Management tools, Automation" },
+    { "title": "API & Backend Engineering", "description": "Reliable foundations, thoughtful data models and APIs designed to grow with your product.", "tags": "REST APIs, Database design, Integrations" },
+    { "title": "Mobile App Development", "description": "Useful mobile experiences that keep your services close to the people who need them.", "tags": "Android, iOS, Cross-platform" },
+    { "title": "UI/UX Design", "description": "Clear, accessible interfaces shaped around real users, real tasks and measurable goals.", "tags": "Product design, Prototyping, Design systems" },
+    { "title": "IT Consultancy", "description": "Practical technical guidance to help you choose the right tools, architecture and next steps.", "tags": "Tech strategy, Architecture, Digital transformation" }
+  ],
+  "process": [
+    { "title": "Understand", "subtitle": "Requirement analysis", "description": "We listen, ask the right questions and understand the people, problems and outcomes behind your idea." },
+    { "title": "Plan", "subtitle": "Scope & strategy", "description": "We define priorities, map the experience and agree on a realistic scope, timeline and delivery plan." },
+    { "title": "Build", "subtitle": "Design & engineering", "description": "We turn the plan into a working product through focused design, development and regular collaboration." },
+    { "title": "Test", "subtitle": "Quality assurance", "description": "We test key journeys, resolve issues and refine the details before your product goes live." },
+    { "title": "Improve", "subtitle": "Launch & updates", "description": "After launch, we help monitor, maintain and improve the product as your needs evolve." }
+  ],
+  "about": {
+    "headline": "We believe good engineering is",
+    "highlight": "a human thing.",
+    "items": [
+      { "label": "WHO WE ARE", "title": "A small team with a thoughtful approach.", "description": "We are a growing software team bringing together design thinking and practical engineering to solve meaningful problems. We work closely with clients and treat every project as a partnership." },
+      { "label": "OUR PHILOSOPHY", "title": "Useful beats complicated.", "description": "We believe the best technology feels simple to use, solves a real problem and creates value long after launch." },
+      { "label": "ENGINEERING MINDSET", "title": "Build with care. Think long term.", "description": "We value readable code, sensible architecture, security, testing and maintainability — not shortcuts that create tomorrow's problems." },
+      { "label": "OUR APPROACH TO TECHNOLOGY", "title": "Choose the right tool for the job.", "description": "We stay curious about modern tools, but technology is never the goal by itself. We choose solutions based on your users, needs and future plans." }
+    ]
+  },
+  "projects": [],
+  "portfolioMessage": "Our public portfolio is still being put together.",
+  "contactIntro": "Tell us what you're thinking. A clear brief isn't required — just start with the problem you're trying to solve."
+}
