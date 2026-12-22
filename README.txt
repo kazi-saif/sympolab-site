@@ -25,4 +25,11 @@ Content editor:
 3. Download content.json when ready. Replace the repository's content.json with the downloaded file and commit/push it to publish the changes.
 4. Use Import content.json to continue editing an exported or published file in another browser.
 
+Cloudflare Pages deployment:
+1. Connect the kazi-saif/sympolab-site repository to a Pages project.
+2. Use main as the production branch, python3 build.py as the build command, and dist as the output directory.
+3. The build copies the public website files. The content editor remains available in the repository for local use.
+4. To use the editor locally, run python3 -m http.server 8000 from the project directory and open http://localhost:8000/admin.html.
+5. Add a custom domain to the Pages project once the domain is owned and available in the Cloudflare account.
+
 This editor does not include accounts or a server-side database. Do not put private information in content.json; it is public site content. GitHub Pages serves the website and content file to everyone.
