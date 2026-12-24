@@ -11,6 +11,40 @@ const setPath = (object, path, value) => {
 };
 const getPath = (object, path) => path.split('.').reduce((node, key) => node?.[key], object);
 const copy = value => JSON.parse(JSON.stringify(value));
+const hasText = value => typeof value === 'string' && value.trim().length > 0;
+
+function validateContent(data) {
+  if (!data || typeof data !== 'object') return 'Content must be a JSON object.';
+  if (!data.company || !data.hero || !data.intro || !data.about) return 'Company, hero, introduction, and about sections are required.';
+  if (!/^\S+@\S+\.\S+$/.test(data.company.email || '')) return 'Enter a valid company email address.';
+  if (!Array.isArray(data.services) || !data.services.length) return 'Add at least one service.';
+  for (const [index, service] of data.services.entries()) {
+    if (!service || !hasText(service.title) || !hasText(service.description)) return `Service ${index + 1} needs a title and description.`;
+  }
+  if (!Array.isArray(data.projects || [])) return 'Projects must be a list.';
+  const numbers = (data.projects || []).map(project => typeof project?.number === 'string' ? project.number.trim() : '');
+  if (numbers.some(number => !number)) return 'Every project needs a number.';
+  if (new Set(numbers).size !== numbers.length) return 'Project numbers must be unique.';
+  for (const [index, project] of (data.projects || []).entries()) {
+    if (!project || !hasText(project.name) || !hasText(project.description)) return `Project ${index + 1} needs a name and description.`;
+    if (!project.image) return `Add an image to project ${project.number}.`;
+    if (typeof project.image !== 'string') return `Project ${project.number} image path must be text.`;
+    if (!/^data:image\/(?:jpeg|png|webp);base64,/i.test(project.image)) {
+      try { if (!['https:', 'http:'].includes(new URL(project.image, location.href).protocol)) throw new Error(); }
+      catch { return `Project ${project.number} image must be an image file or a safe http/https image path.`; }
+    }
+    if (project.demo && typeof project.demo !== 'string') return `Project ${project.number} URL must be text.`;
+    if (project.demo?.trim()) {
+      try { if (!['https:', 'http:'].includes(new URL(project.demo).protocol)) throw new Error(); }
+      catch { return `Project ${project.number} needs a valid http or https URL, or an empty URL.`; }
+    }
+  }
+  if (!Array.isArray(data.process || [])) return 'Process must be a list.';
+  for (const [index, step] of (data.process || []).entries()) {
+    if (!step || !hasText(step.title) || !hasText(step.description)) return `Process step ${index + 1} needs a title and description.`;
+  }
+  return '';
+}
 
 async function boot() {
   const response = await fetch('./content.json', { cache: 'no-store' });
@@ -172,23 +206,24 @@ async function compressProjectImage(file) {
 }
 
 form.addEventListener('input', () => { status.textContent = 'Unsaved changes'; });
-document.querySelector('#save').addEventListener('click', () => {
-  if (!form.reportValidity()) return;
+function saveDraft() {
+  if (!form.reportValidity()) return false;
   content = readForm();
-  const projectNumbers = content.projects.map(project => project.number);
-  if (new Set(projectNumbers).size !== projectNumbers.length) { status.textContent = 'Project numbers must be unique.'; return; }
-  const missingImage = content.projects.find(project => !project.image);
-  if (missingImage) { status.textContent = `Add an image to project ${missingImage.number} before saving.`; [...document.querySelectorAll('.project-editor')].find(editor => !editor.dataset.image)?.querySelector('[data-field="imageFile"]').focus(); return; }
+  const validationError = validateContent(content);
+  if (validationError) { status.textContent = validationError; return false; }
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(content)); status.textContent = 'Draft saved in this browser'; }
-  catch { status.textContent = 'Draft could not be saved in browser storage. Download content.json instead.'; }
+  catch { status.textContent = 'Draft could not be saved in browser storage. Download content.json instead.'; return false; }
+  return true;
+}
+document.querySelector('#save').addEventListener('click', saveDraft);
+document.querySelector('#preview').addEventListener('click', () => {
+  if (saveDraft()) window.open('./index.html?preview=draft', '_blank', 'noopener');
 });
 document.querySelector('#download').addEventListener('click', () => {
   if (!form.reportValidity()) return;
   content = readForm();
-  const projectNumbers = content.projects.map(project => project.number);
-  if (new Set(projectNumbers).size !== projectNumbers.length) { status.textContent = 'Project numbers must be unique.'; return; }
-  const missingImage = content.projects.find(project => !project.image);
-  if (missingImage) { status.textContent = `Add an image to project ${missingImage.number} before exporting.`; [...document.querySelectorAll('.project-editor')].find(editor => !editor.dataset.image)?.querySelector('[data-field="imageFile"]').focus(); return; }
+  const validationError = validateContent(content);
+  if (validationError) { status.textContent = validationError; return; }
   const blob = new Blob([`${JSON.stringify(content, null, 2)}\n`], { type: 'application/json' });
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
@@ -248,7 +283,8 @@ document.querySelector('#importFile').addEventListener('change', async event => 
   if (!file) return;
   try {
     const imported = JSON.parse(await file.text());
-    if (!imported.company || !imported.hero || !Array.isArray(imported.services)) throw new Error('The file does not match this site’s content format.');
+    const validationError = validateContent(imported);
+    if (validationError) throw new Error(validationError);
     imported.projects ||= [];
     imported.process ||= [];
     imported.about ||= { headline: '', highlight: '', items: [] };
