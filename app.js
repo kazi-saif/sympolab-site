@@ -11,7 +11,10 @@ const iconPaths = {
 };
 const icon = (name, cls = '') => `<svg class="${cls}" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.spark}</svg>`;
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-const safeWebUrl = value => { try { const url = new URL(value, location.href); return ['https:', 'http:'].includes(url.protocol) ? url.href : ''; } catch { return ''; } };
+const safeWebUrl = value => {
+  if (typeof value !== 'string' || !value.trim()) return '';
+  try { const url = new URL(value, location.href); return ['https:', 'http:'].includes(url.protocol) ? url.href : ''; } catch { return ''; }
+};
 const safeImageUrl = value => typeof value === 'string' && /^data:image\/(?:jpeg|png|webp);base64,/i.test(value) ? value : safeWebUrl(value);
 
 function projectVisual(type = '') {
