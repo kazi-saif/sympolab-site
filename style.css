@@ -326,6 +326,12 @@ body::before{
 }
 
 .portfolio-empty { grid-column: 1 / -1; margin: 0; padding: 32px; border: 1px dashed #cbd8e8; border-radius: 12px; color: #66758b; text-align: center; font-size: 14px; }
+.contact-form label { color: #4c5a70; }
+.contact-form input,
+.contact-form textarea,
+.contact-form select { background: #fbfcfe; color: #17243b; border-color: #dce5f0; }
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color: #9aa5b5; }
 
 /* Accessibility and small-screen polish */
 body::before { content: none; display: none; background-image: none; }
